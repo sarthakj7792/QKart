@@ -38,6 +38,7 @@ const Register = () => {
    *      "message": "Username is already taken"
    * }
    */
+<<<<<<< ours
 
   const [formData, setFormData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
@@ -95,6 +96,11 @@ const Register = () => {
   };
 
   // TODO: CRIO_TASK_MODULE_REGISTER - Implement user input validation logic
+=======
+  const register = async (formData) => {
+  };
+
+>>>>>>> theirs
   /**
    * Validate the input values so that any bad or illegal values are not passed to the backend.
    *
@@ -110,6 +116,7 @@ const Register = () => {
    * -    Check that username field is not less than 6 characters in length - "Username must be at least 6 characters"
    * -    Check that password field is not an empty value - "Password is a required field"
    * -    Check that password field is not less than 6 characters in length - "Password must be at least 6 characters"
+<<<<<<< ours
    * -    Check that confirmPassword field has the same value as password field - "Passwords do not match"
    */
 
@@ -141,6 +148,11 @@ const Register = () => {
       return false;
     }
     return true;
+=======
+   * -    Check that confirmPassword field has the same value as password field - Passwords do not match
+   */
+  const validateInput = (data) => {
+>>>>>>> theirs
   };
 
   return (
@@ -184,6 +196,7 @@ const Register = () => {
             name="confirmPassword"
             type="password"
             fullWidth
+<<<<<<< ours
             onChange={handleInput}
             value={formData.confirmPassword || ""}
           />
@@ -207,6 +220,11 @@ const Register = () => {
             <Link className="link" to="/login">
               Login here
             </Link>
+=======
+          />
+          <p className="secondary-action">
+            Already have an account?{" "}
+>>>>>>> theirs
           </p>
         </Stack>
       </Box>
@@ -215,4 +233,8 @@ const Register = () => {
   );
 };
 
+<<<<<<< ours
 export default Register;
+=======
+export default Register;
+>>>>>>> theirs
