@@ -7,8 +7,11 @@ import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "@mui/system";
 import theme from "./theme";
 
+
 ReactDOM.render(
   <React.StrictMode>
+    <BrowserRouter>
+    <ThemeProvider theme={theme}>
         <SnackbarProvider
           maxSnack={1}
           anchorOrigin={{
@@ -16,9 +19,11 @@ ReactDOM.render(
             horizontal: "center",
           }}
           preventDuplicate
-        >
+          >
           <App />
         </SnackbarProvider>
+        </ThemeProvider>
+    </BrowserRouter>
   </React.StrictMode>,
    document.getElementById('root')
 );

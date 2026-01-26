@@ -11,6 +11,9 @@ import "./Login.css";
 
 const Login = () => {
   const { enqueueSnackbar } = useSnackbar();
+  const [formData,setFormData]=useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const api = `${config.endpoint}/auth/login`
 
   // TODO: CRIO_TASK_MODULE_LOGIN - Fetch the API response
   /**
@@ -37,7 +40,36 @@ const Login = () => {
    * }
    *
    */
+   let handleInput = (e) => {
+    const name = e.target.name;
+    const value = e.target.value;
+    setFormData((prevState) => ({
+      ...prevState,
+      [name]: value,
+    }));
+  };
   const login = async (formData) => {
+    if(!validateInput(formData)) return;
+    setIsLoading(true);
+    try {
+      const data = {username:formData.username,password:formData.password,};
+      const res=await axios.post(api,data);
+      setFormData({username:"",password:""});
+
+      if (res.data.success) {
+        enqueueSnackbar("Logged in successfully", {
+          variant: "success",
+        });
+        await persistLogin(res.data.token,res.data.username,res.data.balance);
+      }
+    } catch (error) {
+      if(error.response && error.response.status===400){
+        enqueueSnackbar(error.response.data.message, { variant: "error" });
+      }
+    }finally{
+      setIsLoading(false);
+    }
+
   };
 
   // TODO: CRIO_TASK_MODULE_LOGIN - Validate the input
@@ -56,6 +88,16 @@ const Login = () => {
    * -    Check that password field is not an empty value - "Password is a required field"
    */
   const validateInput = (data) => {
+    let {username, password} = data;
+    if(!username){
+      enqueueSnackbar("Username is a required field",{variant:'warning'});
+      return false;
+    }
+    if(!password){
+      enqueueSnackbar("Password is a required field",{variant:'warning'});
+      return false;
+    }
+    return true;
   };
 
   // TODO: CRIO_TASK_MODULE_LOGIN - Persist user's login information
@@ -75,6 +117,9 @@ const Login = () => {
    * -    `balance` field in localStorage can be used to store the balance amount in the user's wallet
    */
   const persistLogin = (token, username, balance) => {
+    localStorage.setItem("token",token);
+    localStorage.setItem("username",username);
+    localStorage.setItem("balance",balance);
   };
 
   return (
@@ -87,6 +132,50 @@ const Login = () => {
       <Header hasHiddenAuthButtons />
       <Box className="content">
         <Stack spacing={2} className="form">
+        <h2 className="title">Login</h2>
+          <TextField
+            id="username"
+            label="username"
+            variant="outlined"
+            title="Username"
+            name="username"
+            placeholder="Enter Username"
+            fullWidth
+            onChange={handleInput}
+            value={formData.username || ""}
+          />
+          <TextField
+            id="password"
+            variant="outlined"
+            label="password"
+            name="password"
+            type="password"
+            fullWidth
+            placeholder="Enter password"
+            onChange={handleInput}
+            value={formData.password || ""}
+          />
+          {isLoading ? (
+            <Box display="flex" justifyContent="center" alignItems="center">
+              <CircularProgress color="success" size={25} />
+            </Box>
+          ) : (
+            <Button
+              className="button"
+              variant="contained"
+              onClick={async () => {
+                await login(formData);
+              }}
+            >
+              LOGIN TO QKART
+            </Button>
+          )}
+          <p className="secondary-action">
+            Don't have an account?{" "}
+            <Link className="link" to="/register">
+              Register now
+            </Link>
+          </p>
         </Stack>
       </Box>
       <Footer />

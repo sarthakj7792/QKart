@@ -12,7 +12,17 @@ function App() {
   return (
     <div className="App">
       {/* TODO: CRIO_TASK_MODULE_LOGIN - To add configure routes and their mapping */}
+         <Switch>
+          <Route exact path="/" >
+            <Products/>
+          </Route>
+          <Route path="/login">
+          <Login/>
+          </Route>
+          <Route path="/register">
           <Register />
+          </Route>
+         </Switch>
     </div>
   );
 }

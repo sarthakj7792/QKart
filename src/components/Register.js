@@ -38,69 +38,61 @@ const Register = () => {
    *      "message": "Username is already taken"
    * }
    */
-<<<<<<< ours
+   const [formData, setFormData] = useState({});
+   const [isLoading, setIsLoading] = useState(false);
+ 
+   let handleInput = (e) => {
+     const name = e.target.name;
+     const value = e.target.value;
+     setFormData((prevState) => ({
+       ...prevState,
+       [name]: value,
+     }));
+   };
+ 
+   const register = async (formData) => {
+     // Condition
+     if (!validateInput(formData)) return;
+     //Start loading
+     setIsLoading(true);
+     try {
+       const data = {
+         username: formData.username,
+         password: formData.password,
+       };
+       // POST call
+       let res = await axios.post(`${config.endpoint}/auth/register`, data);
+       //Redirect to login page
+       history.push("/login");
+ 
+       //Form reset
+       setFormData({
+         username: "",
+         password: "",
+         confirmPassword: "",
+       });
+       //Success
+       if (res.data.success) {
+         enqueueSnackbar("Registered successfully", {
+           variant: "success",
+         });
+       }
+     } catch (error) {
+       // If username already exists
+       if (error.response && error.response.status === 400) {
+         enqueueSnackbar(error.response.data.message, { variant: "error" });
+       } else {
+         //Other errors
+         enqueueSnackbar(
+           "Something went wrong. Check that the backend is running, reachable and returns valid JSON.",
+           { variant: "error" }
+         );
+       }
+     }
+     //End loading
+     setIsLoading(false);
+   };
 
-  const [formData, setFormData] = useState({});
-  const [isLoading, setIsLoading] = useState(false);
-
-  let handleInput = (e) => {
-    const name = e.target.name;
-    const value = e.target.value;
-    setFormData((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
-  };
-
-  const register = async (formData) => {
-    // Condition
-    if (!validateInput(formData)) return;
-    //Start loading
-    setIsLoading(true);
-    try {
-      const data = {
-        username: formData.username,
-        password: formData.password,
-      };
-      // POST call
-      let res = await axios.post(`${config.endpoint}/auth/register`, data);
-      //Redirect to login page
-      history.push("/login");
-
-      //Form reset
-      setFormData({
-        username: "",
-        password: "",
-        confirmPassword: "",
-      });
-      //Success
-      if (res.data.success) {
-        enqueueSnackbar("Registered successfully", {
-          variant: "success",
-        });
-      }
-    } catch (error) {
-      // If username already exists
-      if (error.response && error.response.status === 400) {
-        enqueueSnackbar(error.response.data.message, { variant: "error" });
-      } else {
-        //Other errors
-        enqueueSnackbar(
-          "Something went wrong. Check that the backend is running, reachable and returns valid JSON.",
-          { variant: "error" }
-        );
-      }
-    }
-    //End loading
-    setIsLoading(false);
-  };
-
-  // TODO: CRIO_TASK_MODULE_REGISTER - Implement user input validation logic
-=======
-  const register = async (formData) => {
-  };
-
->>>>>>> theirs
   /**
    * Validate the input values so that any bad or illegal values are not passed to the backend.
    *
@@ -116,11 +108,9 @@ const Register = () => {
    * -    Check that username field is not less than 6 characters in length - "Username must be at least 6 characters"
    * -    Check that password field is not an empty value - "Password is a required field"
    * -    Check that password field is not less than 6 characters in length - "Password must be at least 6 characters"
-<<<<<<< ours
-   * -    Check that confirmPassword field has the same value as password field - "Passwords do not match"
+   * -    Check that confirmPassword field has the same value as password field - Passwords do not match
    */
-
-  const validateInput = (data) => {
+   const validateInput = (data) => {
     let { username, password, confirmPassword } = data;
 
     if (!username) {
@@ -148,12 +138,7 @@ const Register = () => {
       return false;
     }
     return true;
-=======
-   * -    Check that confirmPassword field has the same value as password field - Passwords do not match
-   */
-  const validateInput = (data) => {
->>>>>>> theirs
-  };
+  }
 
   return (
     <Box
@@ -196,7 +181,6 @@ const Register = () => {
             name="confirmPassword"
             type="password"
             fullWidth
-<<<<<<< ours
             onChange={handleInput}
             value={formData.confirmPassword || ""}
           />
@@ -220,11 +204,6 @@ const Register = () => {
             <Link className="link" to="/login">
               Login here
             </Link>
-=======
-          />
-          <p className="secondary-action">
-            Already have an account?{" "}
->>>>>>> theirs
           </p>
         </Stack>
       </Box>
@@ -233,8 +212,4 @@ const Register = () => {
   );
 };
 
-<<<<<<< ours
 export default Register;
-=======
-export default Register;
->>>>>>> theirs

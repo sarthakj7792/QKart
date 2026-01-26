@@ -5,11 +5,7 @@
   background-repeat: no-repeat;
   background-size: cover;
   display: flex;
-<<<<<<< ours
   justify-content: flex-end;
-=======
-  justify-content: center;
->>>>>>> theirs
   align-items: center;
   height: 70vh;
 }
