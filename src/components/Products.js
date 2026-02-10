@@ -12,7 +12,6 @@ import React, { useEffect, useState } from "react";
 import { config } from "../App";
 import Footer from "./Footer";
 import Header from "./Header";
-<<<<<<< ours
 import ProductCard from "./ProductCard";
 import Cart from "./Cart";
 import { generateCartItemsFrom } from "./Cart";
@@ -41,14 +40,6 @@ import "./Products.css";
 /**
  * @typedef {Object} CartItem -  - Data on product added to cart
  *
-=======
-import "./Products.css";
-
-
-/**
- * @typedef {Object} CartItem -  - Data on product added to cart
- * 
->>>>>>> theirs
  * @property {string} name - The name or title of the product in cart
  * @property {string} qty - The quantity of product added to cart
  * @property {string} category - The category that the product belongs to
@@ -97,7 +88,6 @@ const Products = () => {
    *      "message": "Something went wrong. Check the backend console for more details"
    * }
    */
-<<<<<<< ours
 
   //Local Storage
   let token = localStorage.getItem("token");
@@ -149,11 +139,6 @@ const Products = () => {
   // console.log("Cart", cartItems);
 
   // TODO: CRIO_TASK_MODULE_PRODUCTS - Implement search logic
-=======
-  const performAPICall = async () => {
-  };
-
->>>>>>> theirs
   /**
    * Definition for search handler
    * This is the function that is called on adding new search keys
@@ -168,7 +153,6 @@ const Products = () => {
    *
    */
   const performSearch = async (text) => {
-<<<<<<< ours
     //Start loading
     setIsLoading(true);
     try {
@@ -200,10 +184,6 @@ const Products = () => {
   };
 
   // TODO: CRIO_TASK_MODULE_PRODUCTS - Optimise API calls with debounce search implementation
-=======
-  };
-
->>>>>>> theirs
   /**
    * Definition for debounce handler
    * With debounce, this is the function to be called whenever the user types text in the searchbar field
@@ -215,7 +195,6 @@ const Products = () => {
    *    Timer id set for the previous debounce call
    *
    */
-<<<<<<< ours
 
   const debounceSearch = (event, debounceTimeout) => {
     let text = event.target.value;
@@ -231,12 +210,6 @@ const Products = () => {
     setTimeoutId(timeOut);
   };
 
-=======
-  const debounceSearch = (event, debounceTimeout) => {
-  };
-
-
->>>>>>> theirs
   /**
    * Perform the API call to fetch the user's cart and return the response
    *
@@ -320,7 +293,6 @@ const Products = () => {
    *
    * @param {string} token
    *    Authentication token returned on login
-<<<<<<< ours
    * @param { Array.<{ productId: String, quantity: Number }> } items      // cartItems
    *    Array of objects with productId and quantity of products in cart
    * @param { Array.<Product> } products                                  // productDetails
@@ -330,17 +302,6 @@ const Products = () => {
    * @param {number} qty                                                  // cartItems.qty
    *    How many of the product should be in the cart
    * @param {boolean} options                                             //
-=======
-   * @param { Array.<{ productId: String, quantity: Number }> } items
-   *    Array of objects with productId and quantity of products in cart
-   * @param { Array.<Product> } products
-   *    Array of objects with complete data on all available products
-   * @param {string} productId
-   *    ID of the product that is to be added or updated in cart
-   * @param {number} qty
-   *    How many of the product should be in the cart
-   * @param {boolean} options
->>>>>>> theirs
    *    If this function was triggered from the product card's "Add to Cart" button
    *
    * Example for successful response from backend:
@@ -373,7 +334,6 @@ const Products = () => {
     qty,
     options = { preventDuplicate: false }
   ) => {
-<<<<<<< ours
     if (token) {
       if (!isItemInCart(items, productId)) {
         addInCart(productId, qty);
@@ -426,15 +386,10 @@ const Products = () => {
       }
     }
   };
-=======
-  };
-
->>>>>>> theirs
 
   return (
     <div>
       <Header>
-<<<<<<< ours
         <TextField
           className="search-desktop"
           size="small"
@@ -453,11 +408,6 @@ const Products = () => {
       </Header>
 
       {/* Search view for mobiles */}
-=======
-
-      </Header>
-
->>>>>>> theirs
       <TextField
         className="search-mobile"
         size="small"
@@ -471,7 +421,6 @@ const Products = () => {
         }}
         placeholder="Search for items/categories"
         name="search"
-<<<<<<< ours
         onChange={(e) => debounceSearch(e, timeoutId)}
       />
       {/* Search view for mobiles */}
@@ -558,17 +507,9 @@ const Products = () => {
           </Grid>
         )}
       </Grid>
-=======
-      />
-        {/* TODO: CRIO_TASK_MODULE_CART - Display the Cart component */}
->>>>>>> theirs
       <Footer />
     </div>
   );
 };
 
-<<<<<<< ours
 export default Products;
-=======
-export default Products;
->>>>>>> theirs
