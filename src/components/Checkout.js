@@ -95,7 +95,6 @@ const AddNewAddressView = ({
         multiline
         minRows={4}
         placeholder="Enter your complete address"
-<<<<<<< ours
         onChange={(e) => {
           handleNewAddress({ ...newAddress, value: e.target.value });
         }}
@@ -108,17 +107,10 @@ const AddNewAddressView = ({
           onClick={async () => {
             await addAddress(token, newAddress);
           }}
-=======
-      />
-      <Stack direction="row" my="1rem">
-        <Button
-          variant="contained"
->>>>>>> theirs
         >
           Add
         </Button>
         <Button
-<<<<<<< ours
           // role="button"
           // type="button"
           // name="cancel"
@@ -126,9 +118,6 @@ const AddNewAddressView = ({
           onClick={() => {
             handleNewAddress({ isAddingNewAddress: false, value: "" });
           }}
-=======
-          variant="text"
->>>>>>> theirs
         >
           Cancel
         </Button>
@@ -219,21 +208,15 @@ const Checkout = () => {
    * }
    */
   const getAddresses = async (token) => {
-<<<<<<< ours
     if (!token) {
       history.push("/");
     }
-=======
-    if (!token) return;
-
->>>>>>> theirs
     try {
       const response = await axios.get(`${config.endpoint}/user/addresses`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
-<<<<<<< ours
       //Set new address
       setAddresses({ ...addresses, all: response.data });
     } catch {
@@ -249,19 +232,6 @@ const Checkout = () => {
           }
         );
       }
-=======
-
-      setAddresses({ ...addresses, all: response.data });
-      return response.data;
-    } catch {
-      enqueueSnackbar(
-        "Could not fetch addresses. Check that the backend is running, reachable and returns valid JSON.",
-        {
-          variant: "error",
-        }
-      );
-      return null;
->>>>>>> theirs
     }
   };
 
@@ -568,7 +538,6 @@ const Checkout = () => {
               Select the address you want to get your order delivered.
             </Typography>
             <Divider />
-<<<<<<< ours
             {/* TODO: CRIO_TASK_MODULE_CHECKOUT - Display list of addresses and corresponding "Delete" buttons, if present, of which 1 can be selected */}
             {addresses.all.length === 0 && (
               <Typography my="1rem">
@@ -617,23 +586,11 @@ const Checkout = () => {
             {/* TODO: CRIO_TASK_MODULE_CHECKOUT - Dislay either "Add new address" button or the <AddNewAddressView> component to edit the currently selected address */}
             {!newAddress.isAddingNewAddress && (
               <Button
-=======
-            <Box>
-              {/* TODO: CRIO_TASK_MODULE_CHECKOUT - Display list of addresses and corresponding "Delete" buttons, if present, of which 1 can be selected */}
-               <Typography my="1rem">
-                 No addresses found for this account. Please add one to proceed
-               </Typography>
-            </Box>
-
-            {/* TODO: CRIO_TASK_MODULE_CHECKOUT - Dislay either "Add new address" button or the <AddNewAddressView> component to edit the currently selected address */}
-            <Button
->>>>>>> theirs
                 color="primary"
                 variant="contained"
                 id="add-new-btn"
                 size="large"
                 onClick={() => {
-<<<<<<< ours
                   setNewAddress({ ...newAddress, isAddingNewAddress: true });
                 }}
               >
@@ -642,27 +599,12 @@ const Checkout = () => {
             )}
             {newAddress.isAddingNewAddress && (
               <AddNewAddressView
-=======
-                  setNewAddress((currNewAddress) => ({
-                    ...currNewAddress,
-                    isAddingNewAddress: true,
-                  }));
-                }}
-              >
-                Add new address
-            </Button>
-            <AddNewAddressView
->>>>>>> theirs
                 token={token}
                 newAddress={newAddress}
                 handleNewAddress={setNewAddress}
                 addAddress={addAddress}
-<<<<<<< ours
               />
             )}
-=======
-            />
->>>>>>> theirs
 
             <Typography color="#3C3C3C" variant="h4" my="1rem">
               Payment
@@ -690,11 +632,7 @@ const Checkout = () => {
           </Box>
         </Grid>
         <Grid item xs={12} md={3} bgcolor="#E9F5E1">
-<<<<<<< ours
           <Cart isReadOnly={true} products={products} items={items} />
-=======
-          <Cart isReadOnly products={products} items={items} />
->>>>>>> theirs
         </Grid>
       </Grid>
       <Footer />
