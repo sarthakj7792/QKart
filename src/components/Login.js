@@ -11,9 +11,19 @@ import "./Login.css";
 
 const Login = () => {
   const { enqueueSnackbar } = useSnackbar();
-  const [formData,setFormData]=useState({});
+  let history = useHistory();
+
+  const [formData, setFormData] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const api = `${config.endpoint}/auth/login`
+
+  let handleInput = (e) => {
+    const name = e.target.name;
+    const value = e.target.value;
+    setFormData((prevState) => ({
+      ...prevState,
+      [name]: value,
+    }));
+  };
 
   // TODO: CRIO_TASK_MODULE_LOGIN - Fetch the API response
   /**
@@ -40,36 +50,46 @@ const Login = () => {
    * }
    *
    */
-   let handleInput = (e) => {
-    const name = e.target.name;
-    const value = e.target.value;
-    setFormData((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
-  };
   const login = async (formData) => {
-    if(!validateInput(formData)) return;
+    // Condition
+    if (!validateInput(formData)) return;
+    //Start loading
     setIsLoading(true);
     try {
-      const data = {username:formData.username,password:formData.password,};
-      const res=await axios.post(api,data);
-      setFormData({username:"",password:""});
-
+      const data = {
+        username: formData.username,
+        password: formData.password,
+      };
+      // POST call
+      let res = await axios.post(`${config.endpoint}/auth/login`, data);
+      persistLogin(res.data.token, res.data.username, res.data.balance);
+      //Redirect to products page
+      history.push("/");
+      //Form reset
+      // setFormData({
+      //   username: "",
+      //   password: "",
+      // });
+      //Success
       if (res.data.success) {
         enqueueSnackbar("Logged in successfully", {
           variant: "success",
         });
-        await persistLogin(res.data.token,res.data.username,res.data.balance);
       }
     } catch (error) {
-      if(error.response && error.response.status===400){
+      // If username already exists
+      if (error.response && error.response.status === 400) {
         enqueueSnackbar(error.response.data.message, { variant: "error" });
+      } else {
+        //Other errors
+        enqueueSnackbar(
+          "Something went wrong. Check that the backend is running, reachable and returns valid JSON.",
+          { variant: "error" }
+        );
       }
-    }finally{
-      setIsLoading(false);
     }
-
+    //End loading
+    setIsLoading(false);
   };
 
   // TODO: CRIO_TASK_MODULE_LOGIN - Validate the input
@@ -88,13 +108,14 @@ const Login = () => {
    * -    Check that password field is not an empty value - "Password is a required field"
    */
   const validateInput = (data) => {
-    let {username, password} = data;
-    if(!username){
-      enqueueSnackbar("Username is a required field",{variant:'warning'});
+    let { username, password } = data;
+
+    if (!username) {
+      enqueueSnackbar("Username is a required field", { variant: "warning" });
       return false;
     }
-    if(!password){
-      enqueueSnackbar("Password is a required field",{variant:'warning'});
+    if (!password) {
+      enqueueSnackbar("Password is a required field", { variant: "warning" });
       return false;
     }
     return true;
@@ -117,9 +138,9 @@ const Login = () => {
    * -    `balance` field in localStorage can be used to store the balance amount in the user's wallet
    */
   const persistLogin = (token, username, balance) => {
-    localStorage.setItem("token",token);
-    localStorage.setItem("username",username);
-    localStorage.setItem("balance",balance);
+    localStorage.setItem('token', token);
+    localStorage.setItem('username', username);
+    localStorage.setItem('balance', balance);
   };
 
   return (
@@ -132,10 +153,10 @@ const Login = () => {
       <Header hasHiddenAuthButtons />
       <Box className="content">
         <Stack spacing={2} className="form">
-        <h2 className="title">Login</h2>
+          <h2 className="title">Login</h2>
           <TextField
             id="username"
-            label="username"
+            label="Username"
             variant="outlined"
             title="Username"
             name="username"
@@ -147,11 +168,12 @@ const Login = () => {
           <TextField
             id="password"
             variant="outlined"
-            label="password"
+            label="Password"
             name="password"
             type="password"
+            helperText="Password must be atleast 6 characters length"
             fullWidth
-            placeholder="Enter password"
+            placeholder="Enter a password with minimum 6 characters"
             onChange={handleInput}
             value={formData.password || ""}
           />
@@ -171,7 +193,7 @@ const Login = () => {
             </Button>
           )}
           <p className="secondary-action">
-            Don't have an account?{" "}
+            Don’t have an account?{" "}
             <Link className="link" to="/register">
               Register now
             </Link>
