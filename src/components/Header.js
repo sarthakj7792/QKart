@@ -7,10 +7,7 @@ import { useHistory, Link } from "react-router-dom";
 
 const Header = ({ children, hasHiddenAuthButtons }) => {
   let history = useHistory();
-  //Local Storage
-  let token = localStorage.getItem("token");
   let username = localStorage.getItem("username");
-  let balance = localStorage.getItem("balance");
 
   // Logout btn handler
   let handleLogout = () => {

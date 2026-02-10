@@ -12,9 +12,6 @@ import { useHistory, Link } from "react-router-dom";
 const Register = () => {
   const { enqueueSnackbar } = useSnackbar();
   let history = useHistory();
-  let token = localStorage.getItem("token");
-  let username = localStorage.getItem("username");
-  let balance = localStorage.getItem("balance");
 
   /**
    * Definition for register handler

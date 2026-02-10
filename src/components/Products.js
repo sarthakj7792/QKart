@@ -92,7 +92,6 @@ const Products = () => {
   //Local Storage
   let token = localStorage.getItem("token");
   let username = localStorage.getItem("username");
-  let balance = localStorage.getItem("balance");
 
   // Original products list
   const [productDetails, setProductDetails] = useState([]);
@@ -128,11 +127,13 @@ const Products = () => {
   // 1. Fetch Initial products & cart list (API call)
   useEffect(() => {
     performAPICall();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // 2. Fetch cart details
   useEffect(() => {
     fetchCart(token);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cartLoad]);
 
   // console.log("Products", productDetails);
