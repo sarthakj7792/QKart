@@ -12,6 +12,7 @@ import React, { useEffect, useState } from "react";
 import { config } from "../App";
 import Footer from "./Footer";
 import Header from "./Header";
+<<<<<<< ours
 import ProductCard from "./ProductCard";
 import Cart from "./Cart";
 import { generateCartItemsFrom } from "./Cart";
@@ -40,6 +41,14 @@ import "./Products.css";
 /**
  * @typedef {Object} CartItem -  - Data on product added to cart
  *
+=======
+import "./Products.css";
+
+
+/**
+ * @typedef {Object} CartItem -  - Data on product added to cart
+ * 
+>>>>>>> theirs
  * @property {string} name - The name or title of the product in cart
  * @property {string} qty - The quantity of product added to cart
  * @property {string} category - The category that the product belongs to
@@ -88,6 +97,7 @@ const Products = () => {
    *      "message": "Something went wrong. Check the backend console for more details"
    * }
    */
+<<<<<<< ours
 
   //Local Storage
   let token = localStorage.getItem("token");
@@ -139,6 +149,11 @@ const Products = () => {
   // console.log("Cart", cartItems);
 
   // TODO: CRIO_TASK_MODULE_PRODUCTS - Implement search logic
+=======
+  const performAPICall = async () => {
+  };
+
+>>>>>>> theirs
   /**
    * Definition for search handler
    * This is the function that is called on adding new search keys
@@ -153,6 +168,7 @@ const Products = () => {
    *
    */
   const performSearch = async (text) => {
+<<<<<<< ours
     //Start loading
     setIsLoading(true);
     try {
@@ -184,6 +200,10 @@ const Products = () => {
   };
 
   // TODO: CRIO_TASK_MODULE_PRODUCTS - Optimise API calls with debounce search implementation
+=======
+  };
+
+>>>>>>> theirs
   /**
    * Definition for debounce handler
    * With debounce, this is the function to be called whenever the user types text in the searchbar field
@@ -195,6 +215,7 @@ const Products = () => {
    *    Timer id set for the previous debounce call
    *
    */
+<<<<<<< ours
 
   const debounceSearch = (event, debounceTimeout) => {
     let text = event.target.value;
@@ -386,10 +407,21 @@ const Products = () => {
       }
     }
   };
+=======
+  const debounceSearch = (event, debounceTimeout) => {
+  };
+
+
+
+
+
+
+>>>>>>> theirs
 
   return (
     <div>
       <Header>
+<<<<<<< ours
         <TextField
           className="search-desktop"
           size="small"
@@ -408,6 +440,11 @@ const Products = () => {
       </Header>
 
       {/* Search view for mobiles */}
+=======
+
+      </Header>
+
+>>>>>>> theirs
       <TextField
         className="search-mobile"
         size="small"
@@ -421,6 +458,7 @@ const Products = () => {
         }}
         placeholder="Search for items/categories"
         name="search"
+<<<<<<< ours
         onChange={(e) => debounceSearch(e, timeoutId)}
       />
       {/* Search view for mobiles */}
@@ -507,6 +545,9 @@ const Products = () => {
           </Grid>
         )}
       </Grid>
+=======
+      />
+>>>>>>> theirs
       <Footer />
     </div>
   );
